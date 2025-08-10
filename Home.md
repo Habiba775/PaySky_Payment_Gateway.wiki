@@ -11,23 +11,55 @@ This project handles banking operations such as account transfers and withdrawal
 - **Framework:** .NET
 - **Pattern:** CQRS with MediatR
 - **Persistence:** Repository Pattern
-- ** Architecture:** Clean architecture
+- **Architecture:** Clean architecture
+<img width="1011" height="556" alt="Screenshot 2025-08-10 105502" src="https://github.com/user-attachments/assets/4958788a-7c2e-4c97-aa30-7f471667dadc" />
+
 
 
 
 - **Entities:**
+  - `Account`
   - `CheckingAccount`
   - `SavingsAccount`
   - `Transaction`
   - `Receipt`
+  - `CurrencyExchangeRate`
+  - ` AuditLog`
+  - ` APPUser`
+---
+## Authentication & Authorization
+
+### Overview
+This project implements **JWT (JSON Web Token)** authentication to secure API endpoints and manage user sessions.  
+It also includes **role-based authorization** with two predefined roles:
+- **User** 
+- **Admin** 
+
+### 1. User Registration and Login
+**Endpoint:** 
+<img width="1549" height="171" alt="Screenshot 2025-08-10 111603" src="https://github.com/user-attachments/assets/f5b3f5b4-e92f-46a2-9bb5-317a81473ac1" />
+
+
+**Description:**  
+**Request Body Example:**
+json
+
+{
+  "email": "habiba@example.com",
+  "password": "strongPass123?",
+  "phoneNumber": "+20116754321",
+  "username": "habiba",
+  "role": "user"
+}
 
 ---
 
 ## Features
 - **Transfer** between accounts, including currency exchange handling.
 - **Withdraw** from checking or savings accounts with overdraft checks.
+- **Deposit** balance into account.
 - Automatic **receipt** creation for transactions.
-- Currency conversion via `ICurrencyExchangeRepository`.
+- Auditlog for user interaction including the action and entity affected
 
 ---
 
@@ -50,6 +82,10 @@ Handles transfers between accounts.
 - `ITransactionRepository`
 - `IReceiptRepository`
 - `ICurrencyExchangeRepository`
+- `IAuditLogRepository`
+- ` IAuthRepository`
+- `ITransactionRepository`
+
 
 ---
 
@@ -64,19 +100,14 @@ Handles withdrawals from accounts.
 5. Record transaction.
 6. Generate receipt.
 
-**Repositories used:**
-- `IAccountRepository`
-- `ITransactionRepository`
-- `IReceiptRepository`
-
 ---
 
 ## Validation
-FluentValidation can be applied to ensure:
+FluentValidation applied to ensure:
 - Positive amounts.
 - Accounts exist before processing.
 - Currency codes are valid.
-- Transfer and withdraw limits are respected.
+
 
 ---
 
