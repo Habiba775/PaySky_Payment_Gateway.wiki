@@ -42,7 +42,7 @@ It also includes **role-based authorization** with two predefined roles:
 
 **Description:**  
 **Request Body Example:**
-json
+```json
 
 {
   "email": "habiba@example.com",
@@ -51,6 +51,60 @@ json
   "username": "habiba",
   "role": "user"
 }
+
+```
+### **Login**
+
+**Description:**  
+Authenticates a user with email and password. Returns a JWT token upon successful authentication.
+
+**Request Body Example:**
+```json
+{
+  "email": "habiba@example.com",
+  "password": "strongPass123?"
+}
+```
+## Accounts Crud operations
+
+<img width="1684" height="384" alt="Screenshot 2025-08-11 104759" src="https://github.com/user-attachments/assets/dd01ceb1-f31c-456b-aa32-03fecab19ba1" />
+
+### **Create Account** (POST `/api/Accounts`)
+
+**Description:**  
+Creates a new account for a user. The account type can be either Checking or Savings.
+
+**Request Body Example:**
+```json
+{
+  "userId": 1,
+  "accountType": "Checking",
+  "initialDeposit": 500.00,
+  "currency": "USD"
+}
+```
+### **Get All Accounts**  
+**GET** `/api/Accounts`
+
+**Description:**  
+Retrieves a list of all accounts in the system.
+
+**Response Example (200 - Success):**
+```json
+[
+  {
+   
+  "accountNumber": "1234567890",
+  "balance": 1000,
+  "accountType": 2,
+  "interestRate": 3.0,
+  "dailyLimit": 1500,
+  "currency": "USD",
+  "userId": 42
+
+  }
+]
+```
 
 ---
 
